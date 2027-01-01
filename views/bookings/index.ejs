@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <%- include('../partials/head.ejs') %>
+  <body>
+    <%- include('../partials/_navbar.ejs') %>
+    <main>
+      <h1>Bookings</h1>
+
+      <form action="/bookings" method="GET">
+        <label for="date">Check Date:</label>
+        <input type="date" name="date" id="date" value="<%= selectedDate %>" />
+        <button type="submit">Check</button>
+        <% if (selectedDate) { %>
+          <a href="/bookings">Reset</a>
+        <% } %>
+      </form>
+
+      <% if (selectedDate) { %>
+        <p><strong><%= isBooked ? 'Booked on this date.' : 'Available on this date.' %></strong></p>
+      <% } %>
+
+      <% if (bookings.length === 0) { %>
+        <p>No bookings found.</p>
+      <% } else { %>
+        <% bookings.forEach((booking) => { %>
+          <% const isOwner = user && booking.owner && booking.owner._id.equals(user._id); %>
+          <div class="booking-card">
+            <% if (booking.isPrivate && !isOwner) { %>
+              <h3>Private Event (Reserved)</h3>
+              <p>Date: <%= new Date(booking.eventDate).toDateString() %></p>
+              <p>Time Slot: <%= booking.timeSlot %></p>
+            <% } else { %>
+              <h3><%= booking.eventTitle %></h3>
+              <p>Date: <%= new Date(booking.eventDate).toDateString() %></p>
+              <p>Time Slot: <%= booking.timeSlot %></p>
+              <p>Status: <%= booking.status %></p>
+              <a href="/bookings/<%= booking._id %>">View</a>
+            <% } %>
+          </div>
+        <% }) %>
+      <% } %>
+    </main>
+  </body>
+</html>

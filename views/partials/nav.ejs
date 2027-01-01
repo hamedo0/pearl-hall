@@ -1,0 +1,11 @@
+<nav>
+  <a href="/">Pearl Hall</a>
+  <a href="/bookings">Bookings</a>
+  <% if (user) { %>
+    <a href="/bookings/new">+ New Booking</a>
+    <a href="/auth/sign-out">Sign Out</a>
+  <% } else { %>
+    <a href="/auth/sign-in">Sign In</a>
+    <a href="/auth/sign-up">Sign Up</a>
+  <% } %>
+</nav>

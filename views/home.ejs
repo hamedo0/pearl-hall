@@ -1,17 +1,24 @@
-<%- include('./partials/head') %>
-<body>
+﻿<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head.ejs') %>
+  <body>
+    <%- include('./partials/_navbar.ejs') %>
+    <main>
+      <div class="booking-card">
+        <h1>Pearl Hall</h1>
+        <p>
+          Welcome<%= user ? `, ${user.username}` : '' %>. Book the hall for weddings, seminars, conferences, or any other event.
+        </p>
 
-    <% if (user) { %>
-        <h1>Welcome to the app, <%= user.username %></h1>
-        <form action="/auth/signout?_method=DELETE" method="POST">
-            <button type="submit">Sign Out</button>
-        </form>
-        <p><a href="/dashboard">View Dashboard</a></p>
-    <% } else { %>
-        <h1>Welcome to the app!</h1>
-        <a href="/auth/signup/">Sign Up</a>
-        <a href="/auth/signin">Sign In</a>
-    <% } %>
-
-</body>
+        <div class="actions">
+          <a href="/bookings">View Bookings</a>
+          <% if (user) { %>
+            <a href="/bookings/new">New Booking</a>
+          <% } else { %>
+            <a href="/auth/signup">Sign Up</a>
+          <% } %>
+        </div>
+      </div>
+    </main>
+  </body>
 </html>
